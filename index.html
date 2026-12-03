@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>to-qr — text to QR code</title>
+  <meta name="description" content="Turn text into a QR code to move it to another device. Runs entirely in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/qrcode-generator.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>to-qr</h1>
+      <p>Type or paste text, then scan the code with your other device.</p>
+    </header>
+
+    <div class="layout">
+      <section class="panel input-panel">
+        <div class="input-head">
+          <label for="text" class="label">Text</label>
+          <div class="input-actions">
+            <button type="button" id="paste-btn" class="btn btn-small" hidden>Paste</button>
+            <button type="button" id="clear-btn" class="btn btn-small">Clear</button>
+          </div>
+        </div>
+        <textarea id="text" rows="9" placeholder="Type or paste text…"
+          spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" autofocus></textarea>
+        <div class="input-foot">
+          <span id="counter" class="counter">0 / 2,331 bytes</span>
+          <label class="field">
+            <span>Error correction</span>
+            <select id="ecc">
+              <option value="L">Low · fits most</option>
+              <option value="M" selected>Medium</option>
+              <option value="Q">Quartile</option>
+              <option value="H">High · most robust</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel output-panel" aria-label="QR code">
+        <div id="qr-frame" class="qr-frame is-empty">
+          <div id="qr" class="qr" hidden></div>
+          <p id="qr-message" class="qr-message">Your QR code will appear here.</p>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div class="output-actions">
+          <button type="button" id="fullscreen-btn" class="btn btn-primary" title="Fullscreen (Ctrl+Enter)" disabled>Fullscreen</button>
+          <button type="button" id="download-btn" class="btn" disabled>Download PNG</button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="app-footer">
+      Everything happens in your browser. Nothing you type is stored or sent anywhere.
+      <a href="https://github.com/TheoGibbons/to-qr">Source</a>
+    </footer>
+  </main>
+
+  <div id="overlay" class="overlay" hidden>
+    <div id="overlay-qr" class="overlay-qr"></div>
+    <p class="overlay-hint">Tap anywhere or press Esc to close</p>
+  </div>
+</body>
+</html>
