@@ -4,6 +4,12 @@ Type or paste text and get a QR code you can scan with another device. Handy for
 
 Runs entirely in the browser — nothing you type is stored or sent anywhere.
 
+
+## Demo
+
+[view the live demo](https://theogibbons.github.io/to-qr/index.html)
+
+
 ## Features
 
 - QR code updates as you type; full UTF-8 (accents, emoji, non-Latin scripts)
